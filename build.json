@@ -1,5 +1,0 @@
-{
-    "AnyToAny": "& $Python -m PyInstaller --noconfirm --windowed --onedir --name AnyToAny --collect-data customtkinter --collect-data tkinterdnd2 --workpath build/pyinstaller --specpath build/spec AnyToAny/main.py",
-    "CoolTaskManager": "cmake -S CoolTaskManager -B build/CoolTaskManager -DCMAKE_BUILD_TYPE=Release \"-DCMAKE_PROJECT_CoolTaskManager_INCLUDE:FILEPATH=$ProjectRoot/cmake/CoolTaskManager.cmake\" \"-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE:PATH=$ProjectRoot/dist/CoolTaskManager\"; if ($global:LASTEXITCODE -eq 0) { cmake --build build/CoolTaskManager --config Release --target CoolTaskManager }",
-    "SwissK": "& $Python -m PyInstaller --noconfirm --windowed --onedir --name SwissK --collect-data customtkinter --workpath build/pyinstaller --specpath build/spec main.py"
-}

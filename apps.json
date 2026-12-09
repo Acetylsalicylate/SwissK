@@ -1,0 +1,22 @@
+{
+    "AnyToAny": {
+        "description": "Конвертирует аудио и извлекает звуковые дорожки из видео.",
+        "tags": ["аудио", "видео", "конвертер", "audio", "video", "convert", "mp3", "wav", "ogg", "flac", "m4a", "aac"],
+        "build": "& $Python -m PyInstaller --noconfirm --windowed --onedir --name AnyToAny --collect-data customtkinter --collect-data tkinterdnd2 --exclude-module PIL --workpath build/pyinstaller --specpath build/spec apps/AnyToAny/main.py"
+    },
+    "CoolTaskManager": {
+        "description": "Показывает запущенные процессы и нагрузку на компьютер.",
+        "tags": ["процессы", "задачи", "диспетчер", "мониторинг", "process", "task", "hardware"],
+        "build": "cmake -S apps/CoolTaskManager -B build/cmake/CoolTaskManager -DCMAKE_BUILD_TYPE=Release \"-DCMAKE_PROJECT_CoolTaskManager_INCLUDE:FILEPATH=$ProjectRoot/cmake/CoolTaskManager.cmake\" \"-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE:PATH=$ProjectRoot/dist/CoolTaskManager\"; if ($global:LASTEXITCODE -eq 0) { cmake --build build/cmake/CoolTaskManager --config Release --target CoolTaskManager }"
+    },
+    "Pickle": {
+        "description": "Выбирает цвет с экрана или круговой палитры и показывает его в HEX и RGBA.",
+        "tags": ["цвет", "пипетка", "палитра", "color", "eyedropper", "palette", "hex", "rgba"],
+        "build": "& $Python -m PyInstaller --noconfirm --windowed --onedir --name Pickle --collect-data customtkinter --workpath build/pyinstaller --specpath build/spec apps/Pickle/main.py"
+    },
+    "SwissK": {
+        "description": "Ищет и запускает инструменты по названию и тегам.",
+        "tags": ["поиск", "инструменты", "search", "launcher"],
+        "build": "& $Python -m PyInstaller --noconfirm --windowed --onefile --name SwissK --collect-data customtkinter --exclude-module PIL --add-data \"$ProjectRoot/apps.json:.\" --distpath \"$ProjectRoot\" --workpath build/pyinstaller --specpath build/spec apps/SwissK/main.py"
+    }
+}

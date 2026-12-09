@@ -1,39 +1,26 @@
 #Requires -Version 5.1
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = $PSScriptRoot
-$config = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'build.json') -Raw -Encoding UTF8 |
+$config = Get-Content -LiteralPath (Join-Path $ProjectRoot 'apps.json') -Raw -Encoding UTF8 |
     ConvertFrom-Json
-if ($config -isnot [pscustomobject] -or @($config.PSObject.Properties).Count -eq 0) {
-    throw 'build.json must map application names to build commands.'
+$apps = @($config.PSObject.Properties)
+if ($config -isnot [pscustomobject] -or $apps.Count -eq 0) {
+    throw 'apps.json must contain application entries.'
 }
-foreach ($app in $config.PSObject.Properties) {
-    if ($app.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($app.Value)) {
-        throw "Invalid build command for $($app.Name) in build.json."
-    }
-}
-
-$Python = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
-if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) {
-    $Python = 'python'
-}
-
+$buildScript = Join-Path $ProjectRoot 'build.ps1'
 $failed = @()
-foreach ($app in $config.PSObject.Properties) {
-    Push-Location -LiteralPath $PSScriptRoot
-    try {
-        Write-Host "Building $($app.Name)..."
-        $global:LASTEXITCODE = 0
-        & ([scriptblock]::Create($app.Value))
-        if ($global:LASTEXITCODE -ne 0) {
-            throw "Command exited with code $global:LASTEXITCODE."
+for ($index = 0; $index -lt $apps.Count; $index++) {
+    $name = $apps[$index].Name
+    & $buildScript -App $name
+    if ($LASTEXITCODE -ne 0) {
+        $failed += $name
+        if ($index -lt $apps.Count - 1) {
+            Write-Host 'Continue building the remaining applications? [y/n] ' -NoNewline
+            $answer = Read-Host
+            if ("$answer".Trim() -ne 'y') {
+                break
+            }
         }
-    }
-    catch {
-        Write-Warning "$($app.Name) failed. $($_.Exception.Message)"
-        $failed += $app.Name
-    }
-    finally {
-        Pop-Location
     }
 }
 
