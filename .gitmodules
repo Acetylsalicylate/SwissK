@@ -1,0 +1,4 @@
+[submodule "CoolTaskManager"]
+	path = CoolTaskManager
+	url = https://github.com/Acetylsalicylate/CoolTaskManager.git
+	branch = main

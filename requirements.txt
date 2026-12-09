@@ -1,0 +1,3 @@
+customtkinter
+tkinterdnd2>=0.4.4
+pyinstaller
