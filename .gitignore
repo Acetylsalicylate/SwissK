@@ -5,4 +5,4 @@ venv/
 /build/
 /dist/
 /SwissK.exe
-.vscode
+.vscode/
