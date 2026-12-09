@@ -1,12 +1,14 @@
 # SwissK
 
-Небольшое окно для поиска и запуска инструментов по названию и тегам. Наведите курсор на результат, чтобы прочитать краткое описание. Enter открывает первый результат, Escape очищает поиск.
+English | [Русский](README_RU.md)
 
-В Pickle нажмите **Pick**, чтобы выбрать цвет с экрана Windows, или нажмите на круговую палитру. HEX и RGBA можно выделить и скопировать. Escape или правая кнопка мыши отменяют выбор с экрана.
+A small launcher for finding and opening tools by name or tag. Hover over a result to read its description. Enter opens the first result, and Escape clears the search.
 
-Для AnyToAny нужен FFmpeg в PATH или ffmpeg.exe рядом с конвертером. Для сборки CoolTaskManager нужны CMake и компилятор с поддержкой C++23, например Visual Studio с компонентом «Разработка классических приложений на C++». Первая сборка загружает Dear ImGui.
+In Pickle, click **Pick** to sample a color from the Windows desktop or click the color wheel. You can select and copy the HEX and RGBA values. Press Escape or right-click to cancel screen sampling.
 
-Из корня репозитория в PowerShell выполните:
+AnyToAny needs FFmpeg on `PATH` or `ffmpeg.exe` next to the converter. Building CoolTaskManager requires CMake and a C++23 compiler, such as Visual Studio with the **Desktop development with C++** workload. The first build downloads Dear ImGui.
+
+Run these commands in PowerShell from the repository root.
 
     git submodule update --init --recursive
     py -m venv .venv
@@ -14,14 +16,16 @@
     .\build_all.ps1
     .\SwissK.exe
 
-Чтобы собрать только Pickle, выполните:
+To build Pickle by itself, run the following command.
 
     .\build.ps1 -App Pickle
 
-Флаг `-App` принимает имя из `apps.json`, например `SwissK`, `AnyToAny` или `CoolTaskManager`.
+The `-App` flag accepts any application name in `apps.json`, including `SwissK`, `AnyToAny`, and `CoolTaskManager`.
 
-Для первой сборки через MinGW выберите генератор командой `$env:CMAKE_GENERATOR = 'MinGW Makefiles'`. Компилятор, mingw32-make и библиотеки среды выполнения MinGW должны быть доступны в PATH.
+Before your first MinGW build, select the generator with `$env:CMAKE_GENERATOR = 'MinGW Makefiles'`. The compiler, `mingw32-make`, and the MinGW runtime libraries must be on `PATH`.
 
-Для запуска окна поиска из исходников используйте `.\.venv\Scripts\python.exe apps/SwissK/main.py`. Исходники приложений находятся в apps, а команды сборки, теги и описания задаются в apps.json.
+To run the launcher from source, use `.\.venv\Scripts\python.exe apps/SwissK/main.py`. Application source files are in `apps`. Build commands, tags, and descriptions are defined in `apps.json`.
 
-После ошибки в `build_all.ps1` введите `y`, чтобы собрать остальные приложения, или `n`, чтобы остановиться. При переносе готовой сборки положите `SwissK.exe` рядом с папкой `dist`.
+After a failure in `build_all.ps1`, enter `y` to build the remaining applications or `n` to stop. Keep `SwissK.exe` next to the `dist` directory when moving a build.
+
+GitHub Actions builds all applications on Windows for each pull request. Run `.\build_all.ps1 -NonInteractive` to try every build without prompting and return a failure if any application fails.

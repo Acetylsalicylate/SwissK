@@ -1,0 +1,39 @@
+name: Pull request build
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows
+    runs-on: windows-2022
+    env:
+      CMAKE_GENERATOR: Visual Studio 17 2022
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Build all applications
+        run: .\build_all.ps1 -NonInteractive
+
+      - name: Verify executables
+        run: |
+          $catalog = Get-Content -LiteralPath apps.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          foreach ($name in $catalog.PSObject.Properties.Name) {
+              $path = if ($name -eq 'SwissK') { 'SwissK.exe' } else { "dist/$name/$name.exe" }
+              if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+                  throw "Missing executable: $path"
+              }
+          }

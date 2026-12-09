@@ -1,4 +1,6 @@
 #Requires -Version 5.1
+param([switch]$NonInteractive)
+
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = $PSScriptRoot
 $config = Get-Content -LiteralPath (Join-Path $ProjectRoot 'apps.json') -Raw -Encoding UTF8 |
@@ -14,7 +16,7 @@ for ($index = 0; $index -lt $apps.Count; $index++) {
     & $buildScript -App $name
     if ($LASTEXITCODE -ne 0) {
         $failed += $name
-        if ($index -lt $apps.Count - 1) {
+        if (-not $NonInteractive -and $index -lt $apps.Count - 1) {
             Write-Host 'Continue building the remaining applications? [y/n] ' -NoNewline
             $answer = Read-Host
             if ("$answer".Trim() -ne 'y') {
