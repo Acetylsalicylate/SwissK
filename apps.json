@@ -4,6 +4,11 @@
         "tags": ["аудио", "видео", "конвертер", "audio", "video", "convert", "mp3", "wav", "ogg", "flac", "m4a", "aac"],
         "build": "& $Python -m PyInstaller --noconfirm --windowed --onedir --name AnyToAny --collect-data customtkinter --collect-data tkinterdnd2 --exclude-module PIL --workpath build/pyinstaller --specpath build/spec apps/AnyToAny/main.py"
     },
+    "AskGod": {
+        "description": "Нельзя сказать точно тебе сейчас отвечает текущая дата и процессорный шум, Ницше или всё же Бог. Пугающая хуйня.",
+        "tags": ["вопрос", "ответ", "бог", "оракул", "question", "answer", "god", "oracle"],
+        "build": "& $Python -m PyInstaller --noconfirm --windowed --onedir --name AskGod --collect-data customtkinter --exclude-module PIL --add-data \"$ProjectRoot/apps/AskGod/text.txt:.\" --workpath build/pyinstaller --specpath build/spec apps/AskGod/main.py"
+    },
     "CoolTaskManager": {
         "description": "Показывает запущенные процессы и нагрузку на компьютер.",
         "tags": ["процессы", "задачи", "диспетчер", "мониторинг", "process", "task", "hardware"],

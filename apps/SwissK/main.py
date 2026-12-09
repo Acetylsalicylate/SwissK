@@ -72,7 +72,7 @@ class Launcher(ctk.CTk):
 
     def schedule_tooltip(self, event, name):
         self.hide_tooltip()
-        self.tooltip_timer = self.after(400, self.show_tooltip, self.apps[name]["description"], event.x_root, event.y_root)
+        self.tooltip_timer = self.after(200, self.show_tooltip, self.apps[name]["description"], event.x_root, event.y_root)
 
     def show_tooltip(self, description, x, y):
         self.tooltip_timer = None
