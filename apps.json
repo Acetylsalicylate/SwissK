@@ -23,5 +23,11 @@
         "description": "Ищет и запускает инструменты по названию и тегам.",
         "tags": ["поиск", "инструменты", "search", "launcher"],
         "build": "& $Python -m PyInstaller --noconfirm --windowed --onefile --name SwissK --collect-data customtkinter --exclude-module PIL --add-data \"$ProjectRoot/apps.json:.\" --distpath \"$ProjectRoot\" --workpath build/pyinstaller --specpath build/spec apps/SwissK/main.py"
+    },
+    "CurrencyConverter": {
+        "description": "Конвертирует валюты по актуальному курсу и сохраняет кэш курсов.",
+        "tags": ["валюта", "конвертер", "курсы", "деньги", "currency", "converter", "exchange"],
+        "build": "& $Python -m PyInstaller --noconfirm --windowed --onedir --name CurrencyConverter --collect-data customtkinter --exclude-module PIL --workpath build/pyinstaller --specpath build/spec apps/CurrencyConverter/main.py"
     }
 }
+
