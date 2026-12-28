@@ -6,3 +6,9 @@ venv/
 /dist/
 /SwissK.exe
 .vscode/
+.idea/
+*.py[cod]
+*.spec
+apps/ClipWatch/data/*.sqlite3
+apps/ClipWatch/data/vault.salt
+apps/CurrencyConverter/rates_cache.json
